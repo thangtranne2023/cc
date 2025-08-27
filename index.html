@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hồng Linh chọn đi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Pacifico', cursive;
+      background-image: url("https://i.postimg.cc/wMx2t7Xt/image.png");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 48px;
+      color: #ec4899; /* hồng */
+      text-shadow: 0 3px 6px rgba(0,0,0,0.4);
+      margin-bottom: 20px;
+      z-index: 2;
+      text-align: center;
+      padding: 0 10px;
+    }
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 20px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform .15s, box-shadow .15s;
+      position: relative;
+      z-index: 2;
+    }
+    #fatBtn {
+      background: #ef4444;
+      color: white;
+    }
+    #fatBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(239,68,68,0.4);
+    }
+    #notFatBtn {
+      background: #3b82f6;
+      color: white;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    #result {
+      margin-top: 12px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #b91c1c;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hồng Linh chọn đi =))</h1>
+  <button id="fatBtn">hlinh béo</button>
+  <button id="notFatBtn">hlinh k béo</button>
+  <div id="result"></div>
+
+  <script>
+    const fatBtn = document.getElementById("fatBtn");
+    const notFatBtn = document.getElementById("notFatBtn");
+    const result = document.getElementById("result");
+
+    function moveButtonAway(x, y) {
+      const rect = notFatBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dist = Math.hypot(x - cx, y - cy);
+      if (dist < 120) {
+        const maxX = window.innerWidth - rect.width - 20;
+        const maxY = window.innerHeight - rect.height - 20;
+        const newX = Math.random() * maxX;
+        const newY = Math.random() * maxY;
+        notFatBtn.style.left = newX + "px";
+        notFatBtn.style.top = newY + "px";
+      }
+    }
+
+    // PC (chuột)
+    document.addEventListener("mousemove", (e) => {
+      moveButtonAway(e.clientX, e.clientY);
+    });
+
+    // Mobile (cảm ứng)
+    document.addEventListener("touchmove", (e) => {
+      const touch = e.touches[0];
+      moveButtonAway(touch.clientX, touch.clientY);
+    });
+
+    fatBtn.addEventListener("click", () => {
+      result.textContent = "vậy là hlinh béo như heo 🐷";
+    });
+  </script>
+</body>
+</html>
+
